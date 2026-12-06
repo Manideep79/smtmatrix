@@ -2,17 +2,35 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import dotenv from 'dotenv';
 import { createApp } from './app.js';
-import { testDatabaseConnection, closeDatabasePool } from './config/db.js';
+import { testDatabaseConnection, ensureLeadsTable, closeDatabasePool } from './config/db.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 dotenv.config({ path: path.resolve(__dirname, '../.env') });
 
 const PORT = Number(process.env.PORT || 5000);
 
+async function initDatabaseWithRetry(maxAttempts = 5, delayMs = 2000) {
+  for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+    try {
+      await testDatabaseConnection();
+      await ensureLeadsTable();
+      return;
+    } catch (err) {
+      if (attempt === maxAttempts) {
+        throw err;
+      }
+      console.warn(
+        `[SMTMATRIX API] Waiting for MySQL (attempt ${attempt}/${maxAttempts}): ${err.message}`
+      );
+      await new Promise((resolve) => setTimeout(resolve, delayMs));
+    }
+  }
+}
+
 async function startServer() {
   try {
-    await testDatabaseConnection();
-    console.log('[SMTMATRIX API] MySQL connection pool initialized.');
+    await initDatabaseWithRetry();
+    console.log('[SMTMATRIX API] MySQL connection pool and schema initialized.');
   } catch (err) {
     console.error('[SMTMATRIX API] Failed to connect to MySQL:', err.message);
     process.exit(1);
