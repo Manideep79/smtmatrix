@@ -10,16 +10,54 @@ const MARKET_OPTIONS = [
   'Multiple Markets',
   'Other',
 ];
-const CONTACT_METHODS = ['WhatsApp', 'Email', 'Phone Call'];
+const CONTACT_METHODS = ['WhatsApp Message', 'Telegram', 'Email'];
+
+const HANDLE_FIELD_CONFIG = {
+  'WhatsApp Message': {
+    label: 'WhatsApp Number',
+    placeholder: '+91 98XXXXXXXX',
+    inputType: 'tel',
+    validate: (value) => {
+      const digits = value.replace(/\D/g, '');
+      const phoneRegex = /^[+]?[\d\s()-]{7,25}$/;
+      if (!value || !phoneRegex.test(value) || digits.length < 7 || digits.length > 15) {
+        return 'Please enter a valid WhatsApp number (7 to 15 digits).';
+      }
+      return '';
+    },
+  },
+  Telegram: {
+    label: 'Telegram Username',
+    placeholder: '@yourusername',
+    inputType: 'text',
+    validate: (value) => {
+      if (!/^@?[A-Za-z0-9_]{5,32}$/.test(value.trim())) {
+        return 'Please enter a valid Telegram username (e.g. @yourusername).';
+      }
+      return '';
+    },
+  },
+  Email: {
+    label: 'Email Address',
+    placeholder: 'you@domain.com',
+    inputType: 'email',
+    validate: (value) => {
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim())) {
+        return 'Please enter a valid email address for messages.';
+      }
+      return '';
+    },
+  },
+};
 
 const INITIAL_FORM = {
   name: '',
   email: '',
-  whatsapp: '',
+  contactHandle: '',
   tradingExperience: 'Beginner',
   marketPreference: '',
   strategyDescription: '',
-  preferredContactMethod: 'WhatsApp',
+  preferredContactMethod: 'WhatsApp Message',
 };
 
 const SENSITIVE_INPUT_PATTERN =
@@ -37,11 +75,10 @@ function validateClientForm(values) {
     errors.email = 'Please enter a valid email address.';
   }
 
-  const phoneRaw = values.whatsapp.trim();
-  const digits = phoneRaw.replace(/\D/g, '');
-  const phoneRegex = /^[+]?[\d\s()-]{7,25}$/;
-  if (!phoneRaw || !phoneRegex.test(phoneRaw) || digits.length < 7 || digits.length > 15) {
-    errors.whatsapp = 'Please enter a valid WhatsApp number (7 to 15 digits).';
+  const handleConfig = HANDLE_FIELD_CONFIG[values.preferredContactMethod] || HANDLE_FIELD_CONFIG['WhatsApp Message'];
+  const handleError = handleConfig.validate(values.contactHandle.trim());
+  if (handleError) {
+    errors.contactHandle = handleError;
   }
 
   if (!MARKET_OPTIONS.includes(values.marketPreference)) {
@@ -68,6 +105,10 @@ export default function DemoRequestForm({ idPrefix = 'demo' }) {
     if (fieldErrors[name]) {
       setFieldErrors((prev) => ({ ...prev, [name]: '' }));
     }
+    // Switching contact method changes the handle field's label/validation
+    if (name === 'preferredContactMethod' && fieldErrors.contactHandle) {
+      setFieldErrors((prev) => ({ ...prev, contactHandle: '' }));
+    }
     if (submitError) {
       setSubmitError('');
     }
@@ -88,7 +129,7 @@ export default function DemoRequestForm({ idPrefix = 'demo' }) {
       const response = await submitDemoEnquiry({
         name: formState.name.trim(),
         email: formState.email.trim(),
-        whatsapp: formState.whatsapp.trim(),
+        contactHandle: formState.contactHandle.trim(),
         tradingExperience: formState.tradingExperience,
         marketPreference: formState.marketPreference,
         strategyDescription: formState.strategyDescription.trim(),
@@ -179,27 +220,28 @@ export default function DemoRequestForm({ idPrefix = 'demo' }) {
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label
-            htmlFor={`${idPrefix}-whatsapp`}
+            htmlFor={`${idPrefix}-handle`}
             className="block font-mono text-xs uppercase tracking-wider text-slate-300"
           >
-            WhatsApp Number <span className="text-[#00ff88]">*</span>
+            {HANDLE_FIELD_CONFIG[formState.preferredContactMethod]?.label || 'Messaging Handle'}{' '}
+            <span className="text-[#00ff88]">*</span>
           </label>
           <input
-            id={`${idPrefix}-whatsapp`}
-            name="whatsapp"
-            type="tel"
+            id={`${idPrefix}-handle`}
+            name="contactHandle"
+            type={HANDLE_FIELD_CONFIG[formState.preferredContactMethod]?.inputType || 'text'}
             required
-            value={formState.whatsapp}
+            value={formState.contactHandle}
             onChange={handleChange}
-            placeholder="+91 98XXXXXXXX"
+            placeholder={HANDLE_FIELD_CONFIG[formState.preferredContactMethod]?.placeholder || ''}
             className={`mt-1.5 w-full rounded-xl border bg-[#070e1c] px-3.5 py-2.5 text-sm text-white placeholder-slate-500 transition-colors focus:outline-none ${
-              fieldErrors.whatsapp
+              fieldErrors.contactHandle
                 ? 'border-rose-400 focus:border-rose-400'
                 : 'border-slate-700/90 focus:border-[#00e5ff]'
             }`}
           />
-          {fieldErrors.whatsapp && (
-            <p className="mt-1 text-xs text-rose-300">{fieldErrors.whatsapp}</p>
+          {fieldErrors.contactHandle && (
+            <p className="mt-1 text-xs text-rose-300">{fieldErrors.contactHandle}</p>
           )}
         </div>
 
@@ -291,11 +333,11 @@ export default function DemoRequestForm({ idPrefix = 'demo' }) {
         <textarea
           id={`${idPrefix}-strategy`}
           name="strategyDescription"
-          rows={3}
+          rows={4}
           value={formState.strategyDescription}
           onChange={handleChange}
-          placeholder="Describe your rule-based workflow, indicators, or broker/exchange integration goals..."
-          className={`mt-1.5 w-full rounded-xl border bg-[#070e1c] px-3.5 py-2.5 text-sm text-white placeholder-slate-500 transition-colors focus:outline-none ${
+          placeholder="Describe your rules, indicators, or broker/exchange goals..."
+          className={`mt-1.5 min-h-[130px] w-full rounded-xl border bg-[#070e1c] px-3.5 py-2.5 text-sm text-white placeholder-slate-500 transition-colors focus:outline-none ${
             fieldErrors.strategyDescription
               ? 'border-rose-400 focus:border-rose-400'
               : 'border-slate-700/90 focus:border-[#00e5ff]'

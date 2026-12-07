@@ -55,7 +55,7 @@ export async function notifyLeadByEmail(lead) {
       `Reference: #${lead.id}`,
       `Name: ${lead.name}`,
       `Email: ${lead.email}`,
-      `WhatsApp: ${lead.whatsapp}`,
+      `Messaging handle (${lead.preferredContactMethod}): ${lead.contactHandle}`,
       `Trading experience: ${lead.tradingExperience}`,
       `Market preference: ${lead.marketPreference}`,
       `Preferred contact method: ${lead.preferredContactMethod}`,

@@ -77,8 +77,8 @@ export default function App() {
             <PageCallout />
           </>
         )}
-        {path === '/demo' && <DemoCTA />}
-        {path === '/contact' && <Contact />}
+        {path === '/demo' && <DemoCTA headingLevel="h1" />}
+        {path === '/contact' && <Contact headingLevel="h1" />}
         {path === '/about' && <AboutPage />}
         {path === '/privacy-policy' && <PrivacyPolicyPage />}
         {path === '/terms-of-service' && <TermsOfServicePage />}

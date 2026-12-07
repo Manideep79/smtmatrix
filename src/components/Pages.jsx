@@ -79,7 +79,7 @@ export function PrivacyPolicyPage() {
         {
           title: 'Information collected',
           paragraphs: [
-            'When you submit an enquiry, the form collects your name, email address, WhatsApp number, trading experience, market preference, preferred contact method, and any optional strategy description you provide.',
+            'When you submit an enquiry, the form collects your name, email address, messaging handle (WhatsApp number, Telegram username, or email), trading experience, market preference, preferred contact method, and any optional strategy description you provide.',
             'Do not submit broker passwords, API secrets, account credentials, one-time codes, or other authentication information through this website.',
           ],
         },

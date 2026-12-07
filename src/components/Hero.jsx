@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ArrowRightIcon, CheckIcon } from './Icons';
+import AsyncBadge from './AsyncBadge';
 
 const MARKET_PILLS = [
   'Forex',
@@ -120,6 +121,10 @@ export default function Hero() {
                   {tag}
                 </span>
               ))}
+            </div>
+
+            <div className="mt-7">
+              <AsyncBadge />
             </div>
           </div>
 

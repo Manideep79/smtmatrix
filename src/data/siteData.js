@@ -258,6 +258,11 @@ export const FAQS = [
       'SMTMATRIX is a software platform focused on integrating predefined trading strategies into automated trading workflows.',
   },
   {
+    question: 'Do we need a phone call to get started?',
+    answer:
+      'No. Everything — strategy review, pricing, deployment, and support — is handled asynchronously through WhatsApp, Telegram, or Email messages. There is no scheduling or calls needed, which makes it ideal for clients across any time zone.',
+  },
+  {
     question: 'Do I need coding knowledge?',
     answer: 'No. Our team handles the technical integration of your defined trading strategy.',
   },

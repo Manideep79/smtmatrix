@@ -1,10 +1,17 @@
-import { ArrowRightIcon } from './Icons';
+import { ArrowRightIcon, MessageIcon, SendIcon } from './Icons';
+import AsyncBadge from './AsyncBadge';
 import DemoRequestForm from './DemoRequestForm';
 
 const contactEmail = import.meta.env.VITE_CONTACT_EMAIL || '';
 const whatsappNumber = (import.meta.env.VITE_WHATSAPP_NUMBER || '').replace(/\D/g, '');
+const telegramHandle = (import.meta.env.VITE_TELEGRAM_HANDLE || '').replace(/^@/, '').trim();
 
-export default function Contact() {
+const WHATSAPP_PREFILL =
+  "Hi SMTMATRIX, I'm interested in algo trading automation. Market: ___ | Strategy: ___";
+
+export default function Contact({ headingLevel = 'h2' }) {
+  const Heading = headingLevel;
+
   return (
     <section
       id="contact"
@@ -23,13 +30,17 @@ export default function Contact() {
               Contact SMTMATRIX
             </span>
 
-            <h2 className="mt-5 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            <Heading className="mt-5 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
               Ready to Automate Your Trading Strategy?
-            </h2>
+            </Heading>
 
             <p className="mt-4 text-base leading-relaxed text-slate-300">
               Tell us about your strategy and the trading workflow you want to automate.
             </p>
+
+            <div className="mt-5">
+              <AsyncBadge />
+            </div>
 
             <div className="mt-7">
               <a
@@ -41,7 +52,7 @@ export default function Contact() {
               </a>
             </div>
 
-            {/* Direct Channels with Explicit Placeholders */}
+            {/* Direct Channels */}
             <div className="mt-8 space-y-4">
               <div className="glow-card rounded-2xl p-5">
                 <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#00e5ff]">Email</p>
@@ -52,16 +63,39 @@ export default function Contact() {
                 )}
               </div>
 
-              <div className="glow-card rounded-2xl p-5">
-                <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#00ff88]">
-                  WhatsApp
-                </p>
-                {whatsappNumber ? (
-                  <a className="mt-1.5 inline-block font-mono text-base font-semibold text-white hover:text-[#00ff88]" href={`https://wa.me/${whatsappNumber}`} target="_blank" rel="noreferrer">{import.meta.env.VITE_WHATSAPP_NUMBER}</a>
-                ) : (
-                  <p className="mt-1.5 text-sm text-slate-400">WhatsApp contact details are not configured.</p>
-                )}
-              </div>
+              {whatsappNumber && (
+                <div className="glow-card rounded-2xl p-5">
+                  <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#00ff88]">
+                    WhatsApp
+                  </p>
+                  <a
+                    className="glow-btn-primary mt-3 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold"
+                    href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(WHATSAPP_PREFILL)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <MessageIcon className="h-4 w-4" />
+                    Chat on WhatsApp
+                  </a>
+                </div>
+              )}
+
+              {telegramHandle && (
+                <div className="glow-card rounded-2xl p-5">
+                  <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#00e5ff]">
+                    Telegram
+                  </p>
+                  <a
+                    className="glow-btn-secondary mt-3 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold"
+                    href={`https://t.me/${telegramHandle}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <SendIcon className="h-4 w-4" />
+                    Chat on Telegram
+                  </a>
+                </div>
+              )}
             </div>
           </div>
 

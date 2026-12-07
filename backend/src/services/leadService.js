@@ -32,7 +32,7 @@ export async function createLead(leadData, notifyLead) {
       `INSERT INTO leads (
         name,
         email,
-        whatsapp,
+        contact_handle,
         trading_experience,
         market_preference,
         strategy_description,
@@ -41,7 +41,7 @@ export async function createLead(leadData, notifyLead) {
       [
         leadData.name,
         leadData.email,
-        leadData.whatsapp,
+        leadData.contactHandle,
         leadData.tradingExperience,
         leadData.marketPreference,
         leadData.strategyDescription || null,
@@ -53,7 +53,7 @@ export async function createLead(leadData, notifyLead) {
       id: result.insertId,
       name: leadData.name,
       email: leadData.email,
-      whatsapp: leadData.whatsapp,
+      contactHandle: leadData.contactHandle,
       tradingExperience: leadData.tradingExperience,
       marketPreference: leadData.marketPreference,
       strategyDescription: leadData.strategyDescription,

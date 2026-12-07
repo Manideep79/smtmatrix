@@ -1,6 +1,31 @@
 const ALLOWED_EXPERIENCE = ['Beginner', 'Intermediate', 'Professional'];
 const ALLOWED_MARKETS = ['Forex', 'Crypto', 'Indian Markets', 'Multiple Markets', 'Other'];
-const ALLOWED_CONTACT_METHODS = ['WhatsApp', 'Email', 'Phone Call'];
+const ALLOWED_CONTACT_METHODS = ['WhatsApp Message', 'Telegram', 'Email'];
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const TELEGRAM_REGEX = /^@?[A-Za-z0-9_]{5,32}$/;
+const PHONE_REGEX = /^[+]?[\d\s()-]{7,25}$/;
+
+function validateContactHandle(method, handle) {
+  if (!handle) {
+    return 'Messaging handle is required.';
+  }
+  if (method === 'WhatsApp Message') {
+    const digits = handle.replace(/\D/g, '');
+    if (!PHONE_REGEX.test(handle) || digits.length < 7 || digits.length > 15) {
+      return 'Please provide a valid WhatsApp number (7 to 15 digits).';
+    }
+  } else if (method === 'Telegram') {
+    if (!TELEGRAM_REGEX.test(handle)) {
+      return 'Please provide a valid Telegram username (e.g. @yourusername).';
+    }
+  } else if (method === 'Email') {
+    if (!EMAIL_REGEX.test(handle)) {
+      return 'Please provide a valid email address for messages.';
+    }
+  }
+  return '';
+}
 
 const FORBIDDEN_CREDENTIAL_FIELDS = new Set([
   'password',
@@ -57,7 +82,7 @@ export function validateDemoRequest(req, res, next) {
 
   const name = sanitizeString(rawBody.name, 120);
   const email = sanitizeString(rawBody.email, 190).toLowerCase();
-  const whatsapp = sanitizeString(rawBody.whatsapp, 32);
+  const contactHandle = sanitizeString(rawBody.contactHandle ?? rawBody.whatsapp ?? '', 190);
   const tradingExperience = sanitizeString(rawBody.tradingExperience, 40);
   const marketPreference = sanitizeString(rawBody.marketPreference, 60);
   const strategyDescription = sanitizeString(rawBody.strategyDescription ?? '', 2000);
@@ -74,10 +99,9 @@ export function validateDemoRequest(req, res, next) {
     errors.email = 'Please provide a valid email address.';
   }
 
-  const digitsOnly = whatsapp.replace(/\D/g, '');
-  const phoneRegex = /^[+]?[\d\s()-]{7,25}$/;
-  if (!whatsapp || !phoneRegex.test(whatsapp) || digitsOnly.length < 7 || digitsOnly.length > 15) {
-    errors.whatsapp = 'Please provide a valid WhatsApp/phone number (7 to 15 digits).';
+  const handleError = validateContactHandle(preferredContactMethod, contactHandle);
+  if (handleError) {
+    errors.contactHandle = handleError;
   }
 
   if (!ALLOWED_EXPERIENCE.includes(tradingExperience)) {
@@ -111,7 +135,7 @@ export function validateDemoRequest(req, res, next) {
   req.sanitizedDemoLead = {
     name,
     email,
-    whatsapp,
+    contactHandle,
     tradingExperience,
     marketPreference,
     strategyDescription,

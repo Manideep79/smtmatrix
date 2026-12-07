@@ -1,7 +1,10 @@
 import { CheckIcon } from './Icons';
+import AsyncBadge from './AsyncBadge';
 import DemoRequestForm from './DemoRequestForm';
 
-export default function DemoCTA() {
+export default function DemoCTA({ headingLevel = 'h2' }) {
+  const Heading = headingLevel;
+
   return (
     <section
       id="demo"
@@ -22,17 +25,21 @@ export default function DemoCTA() {
             {/* Left Info */}
             <div className="lg:col-span-5">
               <span className="inline-flex items-center gap-2 rounded-full border border-[#00ff88]/30 bg-[#00ff88]/10 px-3.5 py-1 font-mono text-xs uppercase tracking-[0.18em] text-[#00ff88]">
-                Technical Consultation
+                Async Strategy Review
               </span>
 
-              <h2 className="mt-5 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              <Heading className="mt-5 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
                 Get Your Free Software Demo
-              </h2>
+              </Heading>
 
               <p className="mt-4 text-base leading-relaxed text-slate-300">
                 Share your market focus and strategy requirements so our engineering team can walk
                 you through how SMTMATRIX structures custom automation software.
               </p>
+
+              <div className="mt-5">
+                <AsyncBadge />
+              </div>
 
               <ul className="mt-7 space-y-3 text-sm text-slate-200">
                 {[
