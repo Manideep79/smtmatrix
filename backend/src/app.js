@@ -4,7 +4,6 @@ import { fileURLToPath } from 'node:url';
 import express from 'express';
 import cors from 'cors';
 import healthRoutes from './routes/healthRoutes.js';
-import demoRoutes from './routes/demoRoutes.js';
 import { apiLimiter } from './middleware/rateLimiter.js';
 import { notFoundHandler, errorHandler } from './middleware/errorHandler.js';
 
@@ -53,7 +52,6 @@ export function createApp() {
   app.use(express.json({ limit: '16kb' }));
   app.use('/api', apiLimiter);
   app.use('/api', healthRoutes);
-  app.use('/api', demoRoutes);
   app.use('/api', notFoundHandler);
 
   if (fs.existsSync(distDir)) {
