@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { BrandMark, ArrowRightIcon, CloseIcon } from './Icons';
-import { NAV_LINKS } from '../data/siteData';
+import { NAV_LINKS, GOOGLE_DEMO_FORM_URL } from '../data/siteData';
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -80,7 +80,9 @@ export default function Navbar() {
           {/* Desktop Primary CTA */}
           <div className="hidden shrink-0 items-center lg:flex">
             <a
-              href="/demo"
+              href={GOOGLE_DEMO_FORM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="glow-btn-primary inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold"
             >
               Get Free Demo
@@ -179,7 +181,9 @@ export default function Navbar() {
 
         <div className="border-t border-slate-800/80 p-4 sm:px-6">
           <a
-            href="/demo"
+            href={GOOGLE_DEMO_FORM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             tabIndex={menuOpen ? 0 : -1}
             onClick={handleLinkClick}
             className="glow-btn-primary flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-base font-semibold"
