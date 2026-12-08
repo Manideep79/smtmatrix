@@ -2,7 +2,7 @@ import { getPool } from '../config/db.js';
 
 const DUPLICATE_WINDOW_MINUTES = 15;
 
-export async function createLead(leadData, notifyLead) {
+export async function createLead(leadData) {
   const pool = getPool();
   const connection = await pool.getConnection();
   let transactionStarted = false;
@@ -60,7 +60,6 @@ export async function createLead(leadData, notifyLead) {
       preferredContactMethod: leadData.preferredContactMethod,
     };
 
-    await notifyLead(lead);
     await connection.commit();
     return lead;
   } catch (error) {
