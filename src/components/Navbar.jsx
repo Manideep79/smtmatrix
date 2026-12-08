@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react';
 import { BrandMark, ArrowRightIcon, CloseIcon } from './Icons';
-import { NAV_LINKS, GOOGLE_DEMO_FORM_URL } from '../data/siteData';
+import { NAV_LINKS } from '../data/siteData';
+
+// Single source of truth for the demo form link
+const DEMO_FORM_URL = 'https://forms.gle/nZMrNg6e4c8FzKzc7';
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -32,6 +35,16 @@ export default function Navbar() {
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [menuOpen]);
+
+  // Close the drawer if the viewport grows to desktop size
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const onChange = (e) => {
+      if (e.matches) setMenuOpen(false);
+    };
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
   const handleLinkClick = () => {
     setMenuOpen(false);
@@ -80,7 +93,7 @@ export default function Navbar() {
           {/* Desktop Primary CTA */}
           <div className="hidden shrink-0 items-center lg:flex">
             <a
-              href={GOOGLE_DEMO_FORM_URL}
+              href={DEMO_FORM_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="glow-btn-primary inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold"
@@ -154,6 +167,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={handleLinkClick}
+            tabIndex={menuOpen ? 0 : -1}
             aria-label="Close navigation menu"
             className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-700/80 bg-[#0b1426]/85 text-slate-200 transition-colors hover:border-[#00e5ff]/60 hover:text-white active:scale-95"
           >
@@ -179,9 +193,10 @@ export default function Navbar() {
           ))}
         </nav>
 
+        {/* Form link inside the mobile menu */}
         <div className="border-t border-slate-800/80 p-4 sm:px-6">
           <a
-            href={GOOGLE_DEMO_FORM_URL}
+            href={DEMO_FORM_URL}
             target="_blank"
             rel="noopener noreferrer"
             tabIndex={menuOpen ? 0 : -1}
