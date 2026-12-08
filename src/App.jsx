@@ -13,7 +13,6 @@ import Footer from './components/Footer';
 import {
   AboutPage,
   NotFoundPage,
-  PageCallout,
   PageIntro,
   PrivacyPolicyPage,
   RiskDisclaimerPage,
@@ -74,7 +73,6 @@ export default function App() {
           <>
             <PageIntro title={page.title} description={page.description} />
             <page.Component />
-            <PageCallout />
           </>
         )}
         {path === '/demo' && <DemoCTA headingLevel="h1" />}

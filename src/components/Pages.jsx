@@ -32,17 +32,6 @@ export function PageIntro({ title, description }) {
   );
 }
 
-export function PageCallout() {
-  return (
-    <section className="border-b border-slate-800/70 bg-[#04070f] py-12">
-      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-5 px-4 text-center sm:px-6 md:flex-row md:text-left lg:px-8">
-        <p className="text-slate-300">Have a trading workflow in mind? Discuss the technical requirements with our team.</p>
-        <a href="/demo" className="glow-btn-primary inline-flex min-h-11 items-center justify-center rounded-xl px-5 py-3 text-sm font-bold">Request a software demo</a>
-      </div>
-    </section>
-  );
-}
-
 export function AboutPage() {
   return (
     <ContentPage
