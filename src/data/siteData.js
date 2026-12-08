@@ -1,4 +1,4 @@
-export const GOOGLE_DEMO_FORM_URL = 'https://forms.gle/EgaMxVArR96gqZ2U6';
+export const GOOGLE_DEMO_FORM_URL = 'https://forms.gle/xuxrPXUw7R64jbV3A';
 
 export const NAV_LINKS = [
   { label: 'Home', href: '/' },
