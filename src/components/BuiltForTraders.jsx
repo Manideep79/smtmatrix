@@ -1,5 +1,4 @@
 import SectionHeader from './SectionHeader';
-import { ArrowRightIcon } from './Icons';
 import { TRADER_BENEFITS } from '../data/siteData';
 
 export default function BuiltForTraders() {
@@ -42,7 +41,7 @@ export default function BuiltForTraders() {
         </div>
 
         {/* Large CTA Banner */}
-        <div className="mt-12 overflow-hidden rounded-3xl border border-[#00ff88]/25 bg-gradient-to-r from-[#071324] via-[#09182c] to-[#071222] p-7 text-center shadow-[0_0_55px_-22px_rgba(0,255,136,0.3)] sm:p-10">
+        {/* <div className="mt-12 overflow-hidden rounded-3xl border border-[#00ff88]/25 bg-gradient-to-r from-[#071324] via-[#09182c] to-[#071222] p-7 text-center shadow-[0_0_55px_-22px_rgba(0,255,136,0.3)] sm:p-10">
           <h3 className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
             Have a Trading Strategy You Want to Automate?
           </h3>
@@ -55,7 +54,7 @@ export default function BuiltForTraders() {
               <ArrowRightIcon className="h-4 w-4" />
             </a>
           </div>
-        </div>
+        </div> */}
       </div>
     </section>
   );
