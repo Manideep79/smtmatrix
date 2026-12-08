@@ -1,6 +1,6 @@
 import { ArrowRightIcon, MessageIcon, SendIcon } from './Icons';
 import AsyncBadge from './AsyncBadge';
-import DemoRequestForm from './DemoRequestForm';
+import { GOOGLE_DEMO_FORM_URL } from '../data/siteData';
 
 const contactEmail = import.meta.env.VITE_CONTACT_EMAIL || '';
 const whatsappNumber = (import.meta.env.VITE_WHATSAPP_NUMBER || '').replace(/\D/g, '');
@@ -59,7 +59,7 @@ export default function Contact({ headingLevel = 'h2' }) {
                 {contactEmail ? (
                   <a className="mt-1.5 inline-block font-mono text-base font-semibold text-white hover:text-[#00e5ff]" href={`mailto:${contactEmail}`}>{contactEmail}</a>
                 ) : (
-                  <p className="mt-1.5 text-sm text-slate-400">Use the enquiry form and we’ll get back to you.</p>
+                  <p className="mt-1.5 text-sm text-slate-400">Use the demo request form and we’ll get back to you.</p>
                 )}
               </div>
 
@@ -99,9 +99,29 @@ export default function Contact({ headingLevel = 'h2' }) {
             </div>
           </div>
 
-          {/* Right Shared Contact Form */}
+          {/* Right: Google Form CTA */}
           <div className="lg:col-span-7">
-            <DemoRequestForm idPrefix="contact" />
+            <div className="glow-card flex h-full flex-col items-center justify-center rounded-3xl p-8 text-center sm:p-12">
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#00e5ff]/30 bg-[#00e5ff]/10 px-3.5 py-1 font-mono text-xs uppercase tracking-[0.18em] text-[#00e5ff]">
+                Demo Request
+              </span>
+              <p className="mt-5 max-w-md text-base leading-relaxed text-slate-300">
+                Submit your strategy details through our demo request form — it takes less than a
+                minute and our team will respond via your preferred messaging channel.
+              </p>
+              <a
+                href={GOOGLE_DEMO_FORM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="glow-btn-primary mt-7 inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl px-8 py-4 text-base font-bold tracking-wide"
+              >
+                OPEN DEMO REQUEST FORM
+                <ArrowRightIcon className="h-4 w-4" />
+              </a>
+              <p className="mt-4 font-mono text-xs text-slate-400">
+                Opens in a new tab · No phone calls required
+              </p>
+            </div>
           </div>
         </div>
       </div>
